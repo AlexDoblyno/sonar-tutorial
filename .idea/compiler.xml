@@ -6,8 +6,11 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="sonar-tutorial" />
+        <module name="sonar-tutorial (1)" />
       </profile>
     </annotationProcessing>
+    <bytecodeTargetLevel>
+      <module name="sonar-tutorial" target="11" />
+    </bytecodeTargetLevel>
   </component>
 </project>
