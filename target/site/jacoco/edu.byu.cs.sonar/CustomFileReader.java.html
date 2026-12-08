@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CustomFileReader.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">sonar-tutorial</a> &gt; <a href="index.source.html" class="el_package">edu.byu.cs.sonar</a> &gt; <span class="el_source">CustomFileReader.java</span></div><h1>CustomFileReader.java</h1><pre class="source lang-java linenums">package edu.byu.cs.sonar;
+
+import java.io.FileNotFoundException;
+import java.io.FileInputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.util.Objects;
+import java.util.Scanner;
+
+/**
+ * This is a class that will handle the file reading
+ */
+class CustomFileReader {
+    /**
+     * The path of the dictionary file
+     */
+    private final String path;
+
+    /**
+     * The sentence that will be constructed
+     */
+    private String newSentence;
+    /**
+     * The number of words read in by the scanner
+     */
+    private int count;
+
+    /**
+     * Constructor for our class
+     *
+     * @param fileName the file to be read in
+     */
+<span class="fc" id="L33">    CustomFileReader(final String fileName) {</span>
+<span class="fc" id="L34">        path = fileName;</span>
+<span class="fc" id="L35">        newSentence = &quot;&quot;;</span>
+<span class="fc" id="L36">        count = 0;</span>
+<span class="fc" id="L37">    }</span>
+
+    // Create a fresh scanner for each reading operation using UTF-8.
+    private Scanner createScanner() throws FileNotFoundException {
+<span class="fc" id="L41">        return new Scanner(new InputStreamReader(</span>
+                new FileInputStream(path), StandardCharsets.UTF_8));
+    }
+
+    /**
+     * This will find how many words are in the text file provided
+     *
+     * @return how many words in the file
+     */
+    int howManyWordsInFile() throws FileNotFoundException {
+        // Keep the cumulative count shown in the tutorial (Step 19).
+<span class="fc" id="L52">        try (Scanner s = createScanner()) {</span>
+<span class="fc bfc" id="L53" title="All 2 branches covered.">            while (s.hasNext()) {</span>
+<span class="fc" id="L54">                s.next();</span>
+<span class="fc" id="L55">                count++;</span>
+            }
+        }
+<span class="fc" id="L58">        return count;</span>
+    }
+
+    /**
+     * This will return the word at the given index in the text file
+     *
+     * @param index which number word should be taken back
+     * @return correct word
+     */
+    String returnThatWord(final int index) throws FileNotFoundException {
+<span class="fc" id="L68">        String returnWord = &quot;&quot;;</span>
+<span class="fc" id="L69">        try (Scanner s = createScanner()) {</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">            for (int i = 0; i &lt; index; i++) {</span>
+<span class="fc" id="L71">                returnWord = s.next();</span>
+            }
+        }
+<span class="fc" id="L74">        return returnWord;</span>
+    }
+
+    /**
+     * This will search for a word that contains the same letter as the
+     * one provided in the argument and return that word
+     *
+     * @param letter eventually will be the character we are looking for in the word
+     */
+    void findNewWord(final CharSequence letter) throws FileNotFoundException {
+<span class="fc" id="L84">        try (Scanner s = createScanner()) {</span>
+<span class="fc" id="L85">            String word = s.next();</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">            while (!word.contains(letter)) {</span>
+<span class="fc" id="L87">                word = s.next();</span>
+            }
+<span class="fc" id="L89">            newSentence = newSentence + word + &quot; &quot;;</span>
+        }
+<span class="fc" id="L91">    }</span>
+
+    /**
+     * This is a standard getter
+     *
+     * @return the sentence created by the reader
+     */
+    String getNewSentence() {
+<span class="fc" id="L99">        return newSentence;</span>
+    }
+
+    /**
+     * This is standard setter
+     *
+     * @param betterSentence The new sentence for the reader
+     */
+    void setNewSentence(final String betterSentence) {
+<span class="fc" id="L108">        newSentence = betterSentence;</span>
+<span class="fc" id="L109">    }</span>
+
+    /**
+     * This is a private getter since only this class will
+     * make use of it
+     *
+     * @return the number of words in the dictionary
+     */
+    private int getCount() {
+<span class="fc" id="L118">        return count;</span>
+    }
+
+    /**
+     * This is another private getter
+     *
+     * @return the path of the dictionary file
+     */
+    private String getPath() {
+<span class="fc" id="L127">        return path;</span>
+    }
+
+    /**
+     * Returns a hash number so this data type can be used for
+     * bucketing and stored in a Hash implementation like a
+     * HashMap, HashTable, HashSet, etc.
+     *
+     * @return hashcode for this specific instance of a reader
+     */
+    @Override
+    public int hashCode() {
+<span class="fc" id="L139">        return Objects.hash(path, newSentence, count);</span>
+    }
+
+    /**
+     * Returns information: of the sentence this reader holds,
+     * as well as the number of words in the dictionary from
+     * which this reader reads.
+     *
+     * @return String for this specific instance of a reader
+     */
+    @Override
+    public String toString() {
+<span class="fc" id="L151">        return newSentence + &quot; &quot; + count;</span>
+    }
+
+    /**
+     * Checks if the object being processed is an
+     * instance of this exact class. That includes
+     * type and member variables.
+     *
+     * @param object data type sent to be processed
+     * @return true or false based on the processed object
+     */
+    @Override
+    public boolean equals(final Object object) {
+<span class="fc bfc" id="L164" title="All 2 branches covered.">        if (this == object) {</span>
+<span class="fc" id="L165">            return true;</span>
+        }
+<span class="fc bfc" id="L167" title="All 4 branches covered.">        if (object == null || object.getClass() != this.getClass()) {</span>
+<span class="fc" id="L168">            return false;</span>
+        }
+
+<span class="fc" id="L171">        final CustomFileReader comparedReader = (CustomFileReader) object;</span>
+
+<span class="fc bfc" id="L173" title="All 2 branches covered.">        if (!Objects.equals(comparedReader.getNewSentence(), newSentence)) {</span>
+<span class="fc" id="L174">            return false;</span>
+        }
+
+<span class="fc bfc" id="L177" title="All 2 branches covered.">        if (comparedReader.getCount() != count) {</span>
+<span class="fc" id="L178">            return false;</span>
+        }
+
+<span class="fc" id="L181">        return Objects.equals(comparedReader.getPath(), path);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="edu.byu.cs.sonar.CustomFileReaderTest" time="0.165" tests="14" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="21"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="Cp1252"/>
+    <property name="java.class.path" value="C:\Users\doblyno\Downloads\sonar-tutorial\target\test-classes;C:\Users\doblyno\Downloads\sonar-tutorial\target\classes;C:\Users\doblyno\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.6.2\junit-jupiter-api-5.6.2.jar;C:\Users\doblyno\.m2\repository\org\apiguardian\apiguardian-api\1.1.0\apiguardian-api-1.1.0.jar;C:\Users\doblyno\.m2\repository\org\opentest4j\opentest4j\1.2.0\opentest4j-1.2.0.jar;C:\Users\doblyno\.m2\repository\org\junit\platform\junit-platform-commons\1.6.2\junit-platform-commons-1.6.2.jar;C:\Users\doblyno\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.6.2\junit-jupiter-engine-5.6.2.jar;C:\Users\doblyno\.m2\repository\org\junit\platform\junit-platform-engine\1.6.2\junit-platform-engine-1.6.2.jar;"/>
+    <property name="java.vm.vendor" value="Microsoft"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://www.microsoft.com"/>
+    <property name="user.timezone" value="America/Denver"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="21"/>
+    <property name="user.country" value="US"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="C:\Users\doblyno\.jdks\ms-21.0.13.1\bin"/>
+    <property name="sun.java.command" value="C:\Users\doblyno\AppData\Local\Temp\surefire16833419359157215682\surefirebooter1987985577139142604.jar C:\Users\doblyno\AppData\Local\Temp\surefire16833419359157215682 2026-12-08T12-18-50_648-jvmRun1 surefire3921576112792854253tmp surefire_04206822208841465668tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="C:\Users\doblyno\Downloads\sonar-tutorial\target\test-classes;C:\Users\doblyno\Downloads\sonar-tutorial\target\classes;C:\Users\doblyno\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.6.2\junit-jupiter-api-5.6.2.jar;C:\Users\doblyno\.m2\repository\org\apiguardian\apiguardian-api\1.1.0\apiguardian-api-1.1.0.jar;C:\Users\doblyno\.m2\repository\org\opentest4j\opentest4j\1.2.0\opentest4j-1.2.0.jar;C:\Users\doblyno\.m2\repository\org\junit\platform\junit-platform-commons\1.6.2\junit-platform-commons-1.6.2.jar;C:\Users\doblyno\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.6.2\junit-jupiter-engine-5.6.2.jar;C:\Users\doblyno\.m2\repository\org\junit\platform\junit-platform-engine\1.6.2\junit-platform-engine-1.6.2.jar;"/>
+    <property name="sonar.skip" value="true"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\doblyno"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-11-17"/>
+    <property name="java.home" value="C:\Users\doblyno\.jdks\ms-21.0.13.1"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="C:\Users\doblyno\Downloads\sonar-tutorial"/>
+    <property name="style.color" value="always"/>
+    <property name="java.vm.compressedOopsMode" value="Zero based"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\doblyno\AppData\Local\Temp\surefire16833419359157215682\surefirebooter1987985577139142604.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="21.0.13.1+2-LTS"/>
+    <property name="user.name" value="doblyno"/>
+    <property name="stdout.encoding" value="Cp1252"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Microsoft-16059585"/>
+    <property name="maven.ext.class.path" value="D:\IntelliJ IDEA 2025.2\plugins\maven\lib\maven-event-listener.jar"/>
+    <property name="localRepository" value="C:\Users\doblyno\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/microsoft/openjdk/issues"/>
+    <property name="java.io.tmpdir" value="C:\Users\doblyno\AppData\Local\Temp\"/>
+    <property name="idea.version" value="2025.2"/>
+    <property name="java.version" value="21.0.13.1"/>
+    <property name="user.dir" value="C:\Users\doblyno\Downloads\sonar-tutorial"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="jansi.passthrough" value="true"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="Cp1252"/>
+    <property name="java.library.path" value="C:\Users\doblyno\.jdks\ms-21.0.13.1\bin;C:\WINDOWS\Sun\Java\bin;C:\WINDOWS\system32;C:\WINDOWS;C:\Program Files (x86)\Razer\ChromaBroadcast\bin;C:\Program Files\Razer\ChromaBroadcast\bin;C:\Program Files\Common Files\Oracle\Java\javapath;C:\WINDOWS\system32;C:\WINDOWS;C:\WINDOWS\System32\Wbem;C:\WINDOWS\System32\WindowsPowerShell\v1.0\;C:\WINDOWS\System32\OpenSSH\;C:\Program Files\NVIDIA Corporation\NVIDIA App\NvDLISR;C:\Program Files\Bandizip\;C:\Program Files\Git\cmd;C:\Program Files\dotnet\;C:\Program Files\nodejs\;C:\Program Files\GitHub CLI\;C:\WINDOWS\system32\config\systemprofile\AppData\Local\Microsoft\WindowsApps;C:\Program Files (x86)\Razer Chroma SDK\bin;C:\Program Files\Razer Chroma SDK\bin;D:\mysqlshell\bin\;C:\Users\doblyno\AppData\Local\Microsoft\WindowsApps;D:\Microsoft VS Code\bin;C:\Users\doblyno\AppData\Roaming\npm;C:\Program Files\Calibre2\;C:\Program Files (x86)\NVIDIA Corporation\PhysX\Common;C:\Users\doblyno\AppData\Local\Programs\Python\Python314\Scripts\;C:\Users\doblyno\AppData\Local\Programs\Python\Python314\;D:\mysqlshell\bin\;C:\Users\doblyno\AppData\Local\Microsoft\WindowsApps;D:\Microsoft VS Code\bin;C:\Users\doblyno\AppData\Roaming\npm;C:\Users\doblyno\AppData\Local\Python\bin;C:\Users\doblyno\AppData\Local\Kingsoft\WPS Office\12.1.0.27458\clitool;D:\Microsoft VS Code\bin\copilot-shim;C:\Users\doblyno\AppData\Local\Unity\bin;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="Cp1252"/>
+    <property name="java.vendor" value="Microsoft"/>
+    <property name="java.vm.version" value="21.0.13.1+2-LTS"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="65.0"/>
+  </properties>
+  <testcase name="testRepeatedWordCount" classname="edu.byu.cs.sonar.CustomFileReaderTest" time="0.046"/>
+  <testcase name="testReturnThatWord" classname="edu.byu.cs.sonar.CustomFileReaderTest" time="0.003"/>
+  <testcase name="testMainWithMissingFile(Path)" classname="edu.byu.cs.sonar.CustomFileReaderTest" time="0.057">
+    <system-err><![CDATA[Did not find dictionary file. C:\Users\doblyno\AppData\Local\Temp\junit11343817608991594729\missing.txt (The system cannot find the file specified)
+]]></system-err>
+  </testcase>
+  <testcase name="testToString" classname="edu.byu.cs.sonar.CustomFileReaderTest" time="0.007"/>
+  <testcase name="testEqualsDifferentCounts" classname="edu.byu.cs.sonar.CustomFileReaderTest" time="0.002"/>
+  <testcase name="testEqualsDifferentTypesAndNull" classname="edu.byu.cs.sonar.CustomFileReaderTest" time="0.001"/>
+  <testcase name="testMainWithValidFiles(Path)" classname="edu.byu.cs.sonar.CustomFileReaderTest" time="0.012">
+    <system-out><![CDATA[cat bird 
+]]></system-out>
+  </testcase>
+  <testcase name="setNewSentence" classname="edu.byu.cs.sonar.CustomFileReaderTest" time="0.002"/>
+  <testcase name="testEqualsDifferentSentences" classname="edu.byu.cs.sonar.CustomFileReaderTest" time="0.001"/>
+  <testcase name="testGetNewSentence" classname="edu.byu.cs.sonar.CustomFileReaderTest" time="0.001"/>
+  <testcase name="testMissingFile(Path)" classname="edu.byu.cs.sonar.CustomFileReaderTest" time="0.004"/>
+  <testcase name="testEqualsAndHashCode" classname="edu.byu.cs.sonar.CustomFileReaderTest" time="0"/>
+  <testcase name="testHowManyWordsInFile" classname="edu.byu.cs.sonar.CustomFileReaderTest" time="0.001"/>
+  <testcase name="testFindNewWord" classname="edu.byu.cs.sonar.CustomFileReaderTest" time="0.001"/>
+</testsuite>
