@@ -16,6 +16,8 @@
         <!-- Sonar specific properties -->
         <sonar.host.url>https://sonarcloud.io</sonar.host.url>
         <sonar.exclusions>target/**/*</sonar.exclusions>
+        <sonar.projectKey>AlexDoblyno_sonar-tutorial</sonar.projectKey>
+        <sonar.organization>alexdoblyno</sonar.organization>     
         <!-- JaCoCo XML coverage report imported by SonarQube Cloud -->
         <sonar.coverage.jacoco.xmlReportPaths>target/site/jacoco/jacoco.xml</sonar.coverage.jacoco.xmlReportPaths>
 
