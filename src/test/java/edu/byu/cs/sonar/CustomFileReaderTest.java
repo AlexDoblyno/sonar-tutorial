@@ -38,7 +38,7 @@ class CustomFileReaderTest {
 
     @Test
     void testGetNewSentence() {
-        assertEquals("", sut.getNewSentence(), "New sentence should be empty initially");
+        assertTrue(sut.getNewSentence().isEmpty(), "New sentence should be empty initially");
     }
 
     @Test
@@ -57,30 +57,41 @@ class CustomFileReaderTest {
     @Test
     void testEqualsAndHashCode() {
         CustomFileReader other = new CustomFileReader("readMe1.txt");
-        assertEquals(sut, other);
-        assertEquals(sut.hashCode(), other.hashCode());
-        assertEquals(sut, sut);
-        assertNotEquals(sut, new CustomFileReader("readMe2.txt"));
+        // Check the equals contract directly, including reflexivity.
+        assertEquality(other, sut, true);
+        assertEquality(sut, sut, true);
+
+        int expectedHashCode = other.hashCode();
+        assertEquals(expectedHashCode, sut.hashCode());
+        assertEquality(sut, new CustomFileReader("readMe2.txt"), false);
     }
 
     @Test
     void testEqualsDifferentTypesAndNull() {
-        assertFalse(sut.equals(null));
-        assertFalse(sut.equals("readMe1.txt"));
+        assertEquality(sut, null, false);
+        assertEquality(sut, "readMe1.txt", false);
     }
 
     @Test
     void testEqualsDifferentSentences() {
         CustomFileReader other = new CustomFileReader("readMe1.txt");
         other.setNewSentence("Different sentence");
-        assertNotEquals(sut, other);
+        assertEquality(sut, other, false);
     }
 
     @Test
     void testEqualsDifferentCounts() throws FileNotFoundException {
         CustomFileReader other = new CustomFileReader("readMe1.txt");
         other.howManyWordsInFile();
-        assertNotEquals(sut, other);
+        assertEquality(sut, other, false);
+    }
+
+    // Call equals directly so identity and null checks in the implementation
+    // are exercised, rather than relying on JUnit's own equality shortcuts.
+    private static void assertEquality(CustomFileReader reader,
+                                       Object other, boolean expected) {
+        boolean actual = reader.equals(other);
+        assertEquals(expected, actual, "Unexpected equals() result");
     }
 
     @Test
